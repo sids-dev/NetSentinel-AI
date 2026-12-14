@@ -139,6 +139,16 @@ try:
 
         df = pd.read_csv(uploaded_file)
 
+    elif (Path(__file__).resolve().parent / "samples" / "demo_traffic.csv").exists():
+
+        demo_path = Path(__file__).resolve().parent / "samples" / "demo_traffic.csv"
+
+        df = pd.read_csv(demo_path)
+
+        st.info("Demo Mode: Analyzing synthetic network traffic. Upload your own PCAP or CSV to explore custom traffic.")
+
+        st.sidebar.success("Demo traffic loaded")
+
     elif csv_path.exists():
 
         df = pd.read_csv(csv_path)
@@ -571,4 +581,5 @@ st.caption(
     "Python Machine Learning | "
     "Network Security Intelligence"
 )
+
 
