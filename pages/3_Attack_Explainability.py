@@ -1,4 +1,4 @@
-
+﻿
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -30,6 +30,28 @@ uploaded_file = st.file_uploader(
     type=["csv"]
 )
 
+demo_mode = uploaded_file is None
+
+if demo_mode:
+
+    from pathlib import Path
+    from io import BytesIO
+
+    demo_path = (
+        Path(__file__).resolve().parent.parent
+        / "samples"
+        / "demo_flows.csv"
+    )
+
+    if demo_path.exists():
+
+        uploaded_file = BytesIO(demo_path.read_bytes())
+
+        st.info(
+            "Demo Mode: Using synthetic network flows. "
+            "Upload your own CSV for custom analysis."
+        )
+
 if uploaded_file is not None:
 
     try:
@@ -49,7 +71,7 @@ if uploaded_file is not None:
             st.warning("The uploaded dataset is empty.")
             st.stop()
 
-        st.success("Dataset uploaded successfully!")
+        st.success("Demo dataset loaded!" if demo_mode else "Dataset uploaded successfully!")
 
         st.metric("Available Network Flows", len(df))
 
@@ -267,3 +289,4 @@ st.divider()
 st.caption(
     "NetSentinel AI | Random Forest | SHAP Explainability"
 )
+
