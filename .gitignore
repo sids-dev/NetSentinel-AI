@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# C++ build files
+build/
+
+# Generated network reports
+network_traffic.csv
+
+# Environment secrets
+.env
+
+# IDE settings
+.vscode/
+datasets/
+models/
+.pytest_cache/
+independent_build/
+legacy_build/
