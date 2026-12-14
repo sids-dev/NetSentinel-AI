@@ -11,6 +11,7 @@ NetSentinel AI is a network security analytics platform that combines C++ packet
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
 ![XAI](https://img.shields.io/badge/Explainable%20AI-SHAP-purple)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20App-brightgreen?logo=streamlit)](https://netsentinellabs.streamlit.app)
 
 ## Key Features
 
