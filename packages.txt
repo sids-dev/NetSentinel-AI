@@ -1,0 +1,3 @@
+g++
+cmake
+ninja-build

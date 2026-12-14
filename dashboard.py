@@ -1,4 +1,4 @@
-
+﻿
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -31,13 +31,33 @@ def analyze_pcap(uploaded_pcap):
         else "packet_analyzer"
     )
 
-    if not executable.exists():
-        raise FileNotFoundError("C++ engine not found.")
-
     file_data = uploaded_pcap.getvalue()
 
     if len(file_data) > 50 * 1024 * 1024:
         raise ValueError("PCAP file exceeds the 50 MB limit.")
+
+    if not executable.exists():
+        with st.spinner("Initializing C++ packet engine..."):
+            subprocess.run(
+                ["cmake", "-S", str(project_dir),
+                 "-B", str(project_dir / "build"),
+                 "-G", "Ninja"],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=120
+            )
+
+            subprocess.run(
+                ["cmake", "--build", str(project_dir / "build")],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=120
+            )
+
+        if not executable.exists():
+            raise FileNotFoundError("C++ engine compilation failed.")
 
     signature = hashlib.sha256(file_data).hexdigest()
 
@@ -74,6 +94,7 @@ def analyze_pcap(uploaded_pcap):
         st.session_state.pcap_results = results.copy()
 
         return results
+
 
 
 st.title("🛡️ NetSentinel AI")
@@ -550,3 +571,4 @@ st.caption(
     "Python Machine Learning | "
     "Network Security Intelligence"
 )
+
